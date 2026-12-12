@@ -16,7 +16,7 @@ class _State extends State<PortfolioNavBar> {
   @override
   Widget build(BuildContext context) => Container(
     decoration:BoxDecoration(
-      color:AppColors.ink.withOpacity(.93),
+      color:AppColors.ink.withValues(alpha: .93),
       border:const Border(bottom:BorderSide(color:AppColors.border,width:.8)),
     ),
     padding:const EdgeInsets.symmetric(horizontal:32),
@@ -73,7 +73,7 @@ class _GBState extends State<_GlowButton> {
         decoration:BoxDecoration(
           gradient:LinearGradient(colors:_h?[AppColors.sandLight,AppColors.sand]:[AppColors.sand,AppColors.tealDark]),
           borderRadius:BorderRadius.circular(8),
-          boxShadow:_h?[BoxShadow(color:AppColors.sand.withOpacity(.35),blurRadius:18,spreadRadius:1)]:[]),
+          boxShadow:_h?[BoxShadow(color:AppColors.sand.withValues(alpha: .35),blurRadius:18,spreadRadius:1)]:[]),
         child:Text(widget.label,style:AppText.button.copyWith(color:AppColors.ink)))),
   );
 }

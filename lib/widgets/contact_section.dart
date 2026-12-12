@@ -19,6 +19,7 @@ class _State extends State<ContactSection> {
   final _subC = TextEditingController();
   final _msgC = TextEditingController();
   bool _sending = false;
+  DateTime? _lastSubmitTime;
 
   @override
   void dispose() {
@@ -43,6 +44,20 @@ class _State extends State<ContactSection> {
     final subject = _subC.text.trim();
     final message = _msgC.text.trim();
 
+    // ❌ Anti-Spam Cooldown Rate Limiting (10 seconds)
+    if (_lastSubmitTime != null &&
+        DateTime.now().difference(_lastSubmitTime!).inSeconds < 10) {
+      if (!mounted) return;
+      final remaining = 10 - DateTime.now().difference(_lastSubmitTime!).inSeconds;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Please wait $remaining seconds before sending another message.'),
+          backgroundColor: AppColors.warning,
+        ),
+      );
+      return;
+    }
+
     // ❌ Validation first
     if (name.isEmpty || email.isEmpty || subject.isEmpty || message.isEmpty) {
       if (!mounted) return;
@@ -55,7 +70,33 @@ class _State extends State<ContactSection> {
       return;
     }
 
+    // ❌ Email Format Validation
+    final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+    if (!emailRegex.hasMatch(email)) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please enter a valid email address'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    // ❌ Minimum Message Length
+    if (message.length < 10) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Message must be at least 10 characters long'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
     setState(() => _sending = true);
+    _lastSubmitTime = DateTime.now();
 
     try {
       final response = await http.post(
