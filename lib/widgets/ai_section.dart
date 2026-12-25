@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
 import 'fade_in_widget.dart';
 
@@ -10,15 +11,15 @@ class AISection extends StatelessWidget {
   Widget build(BuildContext ctx)=>Container(
     padding:EdgeInsets.symmetric(horizontal:isMobile?24:80,vertical:isMobile?60:100),
     decoration:BoxDecoration(
-      gradient:LinearGradient(colors:[AppColors.ink,AppColors.tealDark.withOpacity(.08),AppColors.ink],
+      gradient:LinearGradient(colors:[AppColors.ink,AppColors.tealDark.withValues(alpha: .08),AppColors.ink],
         begin:Alignment.topLeft,end:Alignment.bottomRight)),
     child:FadeInOnScroll(child:Container(
       padding:EdgeInsets.all(isMobile?28:48),
       decoration:BoxDecoration(
         color:AppColors.surfaceCard,
         borderRadius:BorderRadius.circular(24),
-        border:Border.all(color:AppColors.teal.withOpacity(.3)),
-        boxShadow:[BoxShadow(color:AppColors.teal.withOpacity(.06),blurRadius:60,offset:const Offset(0,20))]),
+        border:Border.all(color:AppColors.teal.withValues(alpha: .3)),
+        boxShadow:[BoxShadow(color:AppColors.teal.withValues(alpha: .06),blurRadius:60,offset:const Offset(0,20))]),
       child:isMobile ? _mobile() : _desktop())));
 
   Widget _badge()=>Container(
@@ -35,11 +36,55 @@ class AISection extends StatelessWidget {
   Widget _title()=>Text('Building for the\nAI Era 🤖',
     style:AppText.h2.copyWith(fontSize:isMobile?26:36,height:1.1));
 
-  Widget _desc()=>Text(
-    'AI is no longer a feature — it\'s the foundation. I integrate OpenAI, '
-    'Gemini, and on-device ML into mobile apps to create smarter, more '
-    'personalised experiences that give products a real competitive edge.',
-    style:AppText.body);
+  Widget _desc()=>Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        'AI is no longer a feature — it\'s the foundation. I integrate OpenAI, '
+        'Gemini, and on-device ML into mobile apps to create smarter, more '
+        'personalised experiences that give products a real competitive edge.',
+        style: AppText.body,
+      ),
+      const SizedBox(height: 20),
+      Builder(
+        builder: (context) => Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.surfaceLight,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.teal.withValues(alpha: 0.4)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: AppColors.teal.withValues(alpha: 0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.auto_awesome, color: AppColors.teal, size: 18),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Featured Product: JS Proposal AI', style: AppText.bodyStrong.copyWith(fontSize: 14)),
+                    Text('AI Proposals & CV Generator Application', style: AppText.small.copyWith(fontSize: 12)),
+                  ],
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () => context.go('/apps/js-proposal-ai'),
+                icon: const Icon(Icons.arrow_forward, size: 14, color: AppColors.sand),
+                label: Text('Explore App', style: AppText.mono.copyWith(fontSize: 11, color: AppColors.sand)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
 
   Widget _cards()=>Wrap(spacing:14,runSpacing:14,children:[
     _AICard('🧠','LLM Integration','OpenAI & Gemini APIs in Flutter and Android apps'),
@@ -75,7 +120,7 @@ class _AICState extends State<_AICard>{
       decoration:BoxDecoration(
         color:_h?AppColors.surfaceLight:AppColors.surface,
         borderRadius:BorderRadius.circular(12),
-        border:Border.all(color:_h?AppColors.teal.withOpacity(.5):AppColors.border)),
+        border:Border.all(color:_h?AppColors.teal.withValues(alpha: .5):AppColors.border)),
       child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text(widget.icon,style:const TextStyle(fontSize:22)),
         const SizedBox(height:8),

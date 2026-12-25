@@ -1,11 +1,13 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:go_router/go_router.dart';
 import 'theme/app_theme.dart';
 import 'widgets/nav_bar.dart';
 import 'widgets/hero_section.dart';
 import 'widgets/about_section.dart';
 import 'widgets/services_section.dart';
+import 'widgets/products_showcase_section.dart';
 import 'widgets/skills_section.dart';
 import 'widgets/ai_section.dart';
 import 'widgets/publishing_section.dart';
@@ -14,10 +16,15 @@ import 'widgets/experience_section.dart';
 import 'widgets/contact_section.dart';
 import 'widgets/footer_section.dart';
 import 'widgets/app_pages.dart';
+import 'widgets/js_proposal_ai/js_proposal_landing_page.dart';
+import 'widgets/js_proposal_ai/js_proposal_privacy_page.dart';
+import 'widgets/js_proposal_ai/js_proposal_terms_page.dart';
+import 'widgets/js_proposal_ai/js_proposal_delete_account_page.dart';
+import 'widgets/js_proposal_ai/js_proposal_contact_page.dart';
 import 'data/portfolio_data.dart';
 
 // GoRouter Router Configuration
-final GoRouter _router = GoRouter(
+final GoRouter appRouter = GoRouter(
   initialLocation: '/',
   errorBuilder: (context, state) => const NotFoundPage(),
   routes: [
@@ -31,24 +38,31 @@ final GoRouter _router = GoRouter(
     ),
     GoRoute(
       path: '/apps/js-proposal-ai',
-      builder: (context, state) => const JsProposalAiPage(),
+      builder: (context, state) => const JsProposalLandingPage(),
     ),
     GoRoute(
       path: '/apps/js-proposal-ai/privacy',
-      builder: (context, state) => const JsProposalAiPrivacyPage(),
+      builder: (context, state) => const JsProposalPrivacyPage(),
     ),
     GoRoute(
       path: '/apps/js-proposal-ai/terms',
-      builder: (context, state) => const JsProposalAiTermsPage(),
+      builder: (context, state) => const JsProposalTermsPage(),
     ),
     GoRoute(
       path: '/apps/js-proposal-ai/delete-account',
-      builder: (context, state) => const JsProposalAiDeleteAccountPage(),
+      builder: (context, state) => const JsProposalDeleteAccountPage(),
+    ),
+    GoRoute(
+      path: '/apps/js-proposal-ai/contact',
+      builder: (context, state) => const JsProposalContactPage(),
     ),
   ],
 );
 
-void main() => runApp(const PortfolioApp());
+void main() {
+  usePathUrlStrategy();
+  runApp(const PortfolioApp());
+}
 
 class PortfolioApp extends StatelessWidget {
   const PortfolioApp({super.key});
@@ -58,7 +72,7 @@ class PortfolioApp extends StatelessWidget {
     title: '${PortfolioData.name} — Portfolio',
     debugShowCheckedModeBanner: false,
     scrollBehavior: _WebScrollBehavior(),
-    routerConfig: _router,
+    routerConfig: appRouter,
     theme: ThemeData.dark().copyWith(
       scaffoldBackgroundColor: AppColors.ink,
       primaryColor: AppColors.sand,
@@ -87,8 +101,8 @@ class PortfolioHome extends StatefulWidget {
 }
 
 class _HomeState extends State<PortfolioHome> {
-  static const _labels = ['About', 'Services', 'Skills', 'Projects', 'Experience', 'Publishing', 'Contact'];
-  final List<GlobalKey> _keys = List.generate(7, (index) => GlobalKey());
+  static const _labels = ['About', 'Services', 'Products', 'Skills', 'Projects', 'Experience', 'Publishing', 'Contact'];
+  final List<GlobalKey> _keys = List.generate(8, (index) => GlobalKey());
   final _scroll = ScrollController();
 
   @override
@@ -96,7 +110,7 @@ class _HomeState extends State<PortfolioHome> {
     super.initState();
     if (widget.scrollToContact) {
       WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-        _scrollTo(6);
+        _scrollTo(7);
       });
     }
   }
@@ -159,15 +173,16 @@ class _HomeState extends State<PortfolioHome> {
           controller: _scroll,
           child: Column(
             children: [
-              HeroSection(isMobile: isMobile, onViewWork: () => _scrollTo(3), onContact: () => _scrollTo(6)),
+              HeroSection(isMobile: isMobile, onViewWork: () => _scrollTo(4), onContact: () => _scrollTo(7)),
               KeyedSubtree(key: _keys[0], child: AboutSection(isMobile: isMobile)),
               KeyedSubtree(key: _keys[1], child: ServicesSection(isMobile: isMobile)),
-              KeyedSubtree(key: _keys[2], child: SkillsSection(isMobile: isMobile)),
+              KeyedSubtree(key: _keys[2], child: ProductsShowcaseSection(isMobile: isMobile)),
+              KeyedSubtree(key: _keys[3], child: SkillsSection(isMobile: isMobile)),
               AISection(isMobile: isMobile),
-              KeyedSubtree(key: _keys[3], child: ProjectsSection(isMobile: isMobile)),
-              KeyedSubtree(key: _keys[4], child: ExperienceSection(isMobile: isMobile)),
-              KeyedSubtree(key: _keys[5], child: PublishingSection(isMobile: isMobile)),
-              KeyedSubtree(key: _keys[6], child: ContactSection(isMobile: isMobile)),
+              KeyedSubtree(key: _keys[4], child: ProjectsSection(isMobile: isMobile)),
+              KeyedSubtree(key: _keys[5], child: ExperienceSection(isMobile: isMobile)),
+              KeyedSubtree(key: _keys[6], child: PublishingSection(isMobile: isMobile)),
+              KeyedSubtree(key: _keys[7], child: ContactSection(isMobile: isMobile)),
               FooterSection(isMobile: isMobile),
             ],
           ),
